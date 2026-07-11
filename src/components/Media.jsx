@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useParams, Link } from "react-router-dom";
 import mediaImage from "../assets/media.jpg";
 import { getFileUrl, getApiUrl } from "../utils/media";
+import SEO from "./SEO";
 
 export const Media = () => {
   const [activeTab, setActiveTab] = useState("images");
@@ -55,6 +56,11 @@ export const Media = () => {
 
   return (
     <div className="relative bg-slate-50 text-slate-900 min-h-screen overflow-hidden">
+      <SEO
+        title={eventDetails ? `${eventDetails.title} | MGOCSM Diocese of Thumpamon` : "Event Media | MGOCSM Diocese of Thumpamon"}
+        description={eventDetails?.description || "View photos and videos from MGOCSM Diocese of Thumpamon events and activities."}
+        url={eventId ? `https://mgocsmthumpamondiocese.in/media/${eventId}` : "https://mgocsmthumpamondiocese.in/media"}
+      />
       {/* Floating Gradient Blobs */}
       <div className="absolute top-40 -left-40 w-96 h-96 bg-[#C6A75E]/20 rounded-full blur-[120px] animate-pulse"></div>
       <div className="absolute bottom-40 -right-40 w-96 h-96 bg-[#3A6EA5]/20 rounded-full blur-[120px] animate-pulse"></div>

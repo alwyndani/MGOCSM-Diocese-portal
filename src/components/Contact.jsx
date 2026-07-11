@@ -1,10 +1,16 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { MapPin, Mail, Facebook, Instagram } from "lucide-react";
+import SEO from "./SEO";
 
 const Contact = () => {
   return (
     <div className="relative overflow py-10-hidden bg-[#16181d] text-white">
+      <SEO
+        title="Contact | MGOCSM Diocese of Thumpamon"
+        description="Contact MGOCSM Diocese of Thumpamon for enquiries and information."
+        url="https://mgocsmthumpamondiocese.in/contact"
+      />
 
       {/* ================= PREMIUM MEDIUM DARK BACKGROUND ================= */}
       <div className="absolute inset-0 overflow-hidden">
@@ -44,6 +50,7 @@ const Contact = () => {
           transition={{ duration: 0.8 }}
           className="text-4xl sm:text-5xl md:text-7xl font-light leading-tight bg-gradient-to-r from-white via-[#f8ddb0] to-[#fff4dc] bg-clip-text text-transparent"
         >
+          
           Get In <span className="font-semibold">Touch</span>
         </motion.h1>
 

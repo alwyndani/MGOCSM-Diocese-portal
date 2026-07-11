@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { BookOpen, User, Calendar, X, FileText } from "lucide-react";
 import { getFileUrl, getApiUrl } from "../utils/media";
+import SEO from "./SEO";
 
 const Articles = () => {
   const [articles, setArticles] = useState([]);
@@ -31,6 +32,11 @@ const Articles = () => {
 
   return (
     <section className="relative min-h-screen bg-slate-50 px-6 py-24 overflow-hidden">
+      <SEO
+        title="Articles | MGOCSM Diocese of Thumpamon"
+        description="Read articles, reflections, news, and publications from MGOCSM Diocese of Thumpamon."
+        url="https://mgocsmthumpamondiocese.in/articles"
+      />
       {/* Animated Soft Background Glow */}
       <motion.div
         animate={{ x: ["-10%", "10%", "-10%"] }}

@@ -5,6 +5,7 @@ import service from "../assets/service.jpg";
 import aboutBG from "../assets/aboutBG.jpg";
 import TeamMembers from "./TeamMembers";
 import { Link } from "react-router-dom";
+import SEO from "./SEO";
 // Hero Section
 const AboutHero = () => {
   return (
@@ -172,6 +173,11 @@ const CallToAction = () => {
 const About = () => {
   return (
     <div className="overflow-hidden">
+      <SEO
+        title="About | MGOCSM Diocese of Thumpamon"
+        description="Learn about the mission, history, leadership, and vision of MGOCSM Diocese of Thumpamon."
+        url="https://mgocsmthumpamondiocese.in/about"
+      />
       <AboutHero />
       <AboutIntro />
       <WorshipStudyServiceSection />

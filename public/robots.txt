@@ -1,0 +1,7 @@
+User-agent: *
+
+Allow: /
+
+Host: https://mgocsmthumpamondiocese.in
+
+Sitemap: https://mgocsmthumpamondiocese.in/sitemap.xml

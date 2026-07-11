@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import gallery from "../assets/gallery.png";
 import galleryBg from "../assets/galleryBG.jpg";
 import { getFileUrl, getApiUrl } from "../utils/media";
+import SEO from "./SEO";
 
 
 export const EventsPage = () => {
@@ -42,6 +43,11 @@ export const EventsPage = () => {
 
   return (
     <div className="bg-slate-50 text-slate-900 min-h-screen">
+      <SEO
+        title="Gallery | MGOCSM Diocese of Thumpamon"
+        description="View photos and videos from MGOCSM Diocese of Thumpamon events and activities."
+        url="https://mgocsmthumpamondiocese.in/gallery"
+      />
       {/* ================= HERO ================= */}
       <section style={{
         backgroundImage: `

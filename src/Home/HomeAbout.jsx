@@ -2,8 +2,7 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import about1 from "../assets/about1.jpg";
 import { getFileUrl, getApiUrl } from "../utils/media";
-
-
+import SEO from "../components/SEO";
 
 const KalpanaViewer = () => {
   const [kalpanas, setKalpanas] = useState([]);
@@ -38,7 +37,7 @@ const KalpanaViewer = () => {
         <h3 className="text-3xl md:text-5xl font-bold text-[#0f172a]">
            Kalpanas
          </h3>
-         <div className="w-20 h-1 bg-gradient-to-r from-[#DB2D0B] to-[#ffb6a0] mx-auto mt-6 rounded-full" />
+          <div className="w-20 h-1 bg-gradient-to-r from-[#DB2D0B] to-[#ffb6a0] mx-auto mt-6 rounded-full" />
       </div>
 
       <div className="grid sm:grid-cols-2 gap-8">
@@ -80,6 +79,11 @@ const KalpanaViewer = () => {
 const HomeAbout = () => {
   return (
     <section id="homeAbout" className="relative py-24 bg-[#f8fafc] px-6 overflow-hidden">
+      <SEO
+        title="About | MGOCSM Diocese of Thumpamon"
+        description="Learn about the mission, history, leadership, and vision of MGOCSM Diocese of Thumpamon."
+        url="https://mgocsmthumpamondiocese.in/homeAbout"
+      />
 
       {/* Decorative Background Blur */}
       <div className="absolute -top-20 -left-20 w-96 h-96 bg-[#DB2D0B]/10 rounded-full blur-3xl pointer-events-none" />

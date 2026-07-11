@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "../assets/LOGO.png"; // Ensure this path is correct
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const navLinks = [
   { name: "Home", href: "#home", link: "/" },
@@ -13,9 +13,23 @@ const navLinks = [
 ];
 
 const Navbar = () => {
+  const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("Home");
+
+  // Derive active tab from location pathname
+  const getActiveTab = () => {
+    const path = location.pathname;
+    if (path === "/") return "Home";
+    if (path.startsWith("/about")) return "About";
+    if (path.startsWith("/vision")) return "Vision & Mission";
+    if (path.startsWith("/gallery") || path.startsWith("/media")) return "Gallery";
+    if (path.startsWith("/articles")) return "Articles";
+    if (path.startsWith("/contact")) return "Contact";
+    return "";
+  };
+
+  const active = getActiveTab();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -65,7 +79,6 @@ const Navbar = () => {
                   <Link
                     to={link.link}
                     key={link.name}
-                    onClick={() => setActive(link.name)}
                     className="relative px-4 lg:px-5 py-2 text-sm font-medium rounded-full transition-all duration-300"
                   >
                     {/* Animated Active Background */}
@@ -182,7 +195,6 @@ const Navbar = () => {
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         onClick={() => {
-                          setActive(link.name);
                           setIsOpen(false);
                         }}
                         className={`relative w-full text-left px-6 py-4 text-lg font-semibold rounded-xl transition-all duration-300

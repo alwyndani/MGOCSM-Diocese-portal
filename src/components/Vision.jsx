@@ -1,5 +1,6 @@
 import React from "react";
 import visionBG from "../assets/vision.png";
+import SEO from "./SEO";
 
 
 
@@ -48,6 +49,11 @@ export const Vision = () => {
 
   return (
     <div className="bg-slate-50 text-slate-900">
+      <SEO
+        title="Vision & Mission | MGOCSM Diocese of Thumpamon"
+        description="Explore the vision, mission, and core objectives of the MGOCSM Diocese of Thumpamon student movement."
+        url="https://mgocsmthumpamondiocese.in/vision"
+      />
 
       {/* ================= HERO SECTION ================= */}
       <section style={{

@@ -4,17 +4,22 @@ import MottoStrip from '../Home/MottoStrip'
 import About from '../Home/HomeAbout'
 import PrayerRequest from '../Home/PrayerRequest'
 import Members from '../Home/Members'
+import SEO from './SEO'
 
 export const Home = () => {
   return (
     <div>
-
-         <HeroBanner />
-       <MottoStrip />
-  <About />
-  <Members />
-<PrayerRequest />
-
+      <SEO
+        title="MGOCSM Diocese of Thumpamon"
+        description="Official website of MGOCSM Diocese of Thumpamon. Explore events, gallery, articles, prayer requests, and diocesan activities."
+        url="https://mgocsmthumpamondiocese.in/"
+      />
+      <HeroBanner />
+      <MottoStrip />
+      <About />
+      <Members />
+      <PrayerRequest />
     </div>
   )
 }
+
