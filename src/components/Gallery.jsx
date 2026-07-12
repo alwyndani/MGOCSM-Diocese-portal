@@ -6,7 +6,6 @@ import galleryBg from "../assets/galleryBG.jpg";
 import { getFileUrl, getApiUrl } from "../utils/media";
 import SEO from "./SEO";
 
-
 export const EventsPage = () => {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -16,10 +15,11 @@ export const EventsPage = () => {
       .then((res) => res.json())
       .then((data) => {
         setEvents(Array.isArray(data) ? data : []);
-        setLoading(false);
       })
       .catch((err) => {
         console.error("Failed to load events:", err);
+      })
+      .finally(() => {
         setLoading(false);
       });
   }, []);
@@ -27,64 +27,68 @@ export const EventsPage = () => {
   const formatDate = (dateString) => {
     if (!dateString) return "";
     const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-  };
 
-  if (loading) {
-    return (
-      <div className="bg-[#0a0a0a] min-h-screen flex items-center justify-center text-white">
-        <div className="w-10 h-10 border-4 border-slate-700 border-t-[#DB2D0B] rounded-full animate-spin"></div>
-      </div>
-    );
-  }
+    return date.toLocaleDateString("en-US", {
+      month: "long",
+      year: "numeric",
+    });
+  };
 
   const featured = events[0];
   const others = events.slice(1);
 
   return (
-    <div className="bg-slate-50 text-slate-900 min-h-screen">
+    <main className="bg-slate-50 text-slate-900 min-h-screen">
+
       <SEO
         title="Gallery | MGOCSM Diocese of Thumpamon"
-        description="View photos and videos from MGOCSM Diocese of Thumpamon events and activities."
+        description="Explore photos and videos from camps, conferences, leadership programs, diocesan events and activities conducted by MGOCSM Diocese of Thumpamon."
         url="https://mgocsmthumpamondiocese.in/gallery"
       />
+
       {/* ================= HERO ================= */}
-      <section style={{
-        backgroundImage: `
-    linear-gradient(
-      to right,
-      rgba(97, 182, 181, 0.34),
-      rgba(0, 0, 0, 0.17),
-      rgba(3, 45, 42, 0.21)
-    ),
-    url(${galleryBg})
-  `,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-        overflow: "hidden",
-      }} className="relative w-full min-h-[100svh] pt-20 bg-[#0a0a0a] overflow-hidden flex items-center">
+
+      <section
+        style={{
+          backgroundImage: `
+          linear-gradient(
+            to right,
+            rgba(97,182,181,.34),
+            rgba(0,0,0,.17),
+            rgba(3,45,42,.21)
+          ),
+          url(${galleryBg})
+        `,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+        className="relative w-full min-h-[100svh] pt-20 overflow-hidden flex items-center"
+      >
         <div className="max-w-7xl mx-auto w-full px-6 grid md:grid-cols-2 gap-12 items-center">
+
           {/* LEFT */}
+
           <motion.div
             initial={{ opacity: 0, x: -60 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1 }}
             className="text-white space-y-6"
           >
+
             <p className="text-[#C6A75E] uppercase tracking-[4px] text-sm">
               Diocese Events
             </p>
 
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-light leading-tight">
-              Events & <span className="font-semibold">Programs</span>
+              Events &
+              <span className="font-semibold"> Programs</span>
             </h1>
 
             <div className="w-20 h-1 bg-gradient-to-r from-[#DB2D0B] to-[#ffb6a0] rounded-full"></div>
 
-            <p className="text-gray-300 text-base sm:text-lg leading-relaxed max-w-lg">
-              Celebrating faith, fellowship, leadership, and service through
-              dynamic diocesan initiatives.
+            <p className="text-gray-200 text-base sm:text-lg leading-relaxed max-w-xl">
+              Celebrating faith, fellowship, leadership, and service through dynamic diocesan initiatives.
             </p>
 
             <a
@@ -93,35 +97,61 @@ export const EventsPage = () => {
             >
               Explore Events
             </a>
+
           </motion.div>
 
-          {/* RIGHT IMAGE */}
+          {/* RIGHT */}
+
           <motion.div
             initial={{ opacity: 0, x: 60 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1 }}
-            className="relative "
+            className="relative"
           >
-            <div className="relative flex justify-start md:justify-center overflow-hidden ">
+
+            <div className="relative flex justify-start md:justify-center overflow-hidden">
+
               <motion.img
                 src={gallery}
-                alt="Events"
+                alt="MGOCSM Diocese of Thumpamon Gallery"
                 initial={{ scale: 1.1 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 5 }}
-                className=" h-[280px] sm:h-[350px] md:h-[400px] object-cover"
+                className="h-[280px] sm:h-[350px] md:h-[400px] object-cover"
               />
-              <div className="absolute inset-0 "></div>
+
             </div>
+
           </motion.div>
+
         </div>
       </section>
 
-      {events.length === 0 ? (
-        <section id="events" className="py-24 px-6 max-w-7xl mx-auto text-center text-slate-500">
-          No events published yet.
+
+      {/* Loading */}
+
+      {loading && (
+        <section className="py-20 flex justify-center">
+
+          <div className="w-10 h-10 border-4 border-slate-700 border-t-[#DB2D0B] rounded-full animate-spin"></div>
+
         </section>
-      ) : (
+      )}
+
+      {!loading && events.length === 0 && (
+
+        <section
+          id="events"
+          className="py-24 px-6 max-w-7xl mx-auto text-center text-slate-500"
+        >
+
+          No events published yet.
+
+        </section>
+
+      )}
+
+      {!loading && events.length > 0 && (
         <>
           {/* ================= FEATURED EVENT ================= */}
           {featured && (
@@ -137,6 +167,8 @@ export const EventsPage = () => {
                   <img
                     src={getFileUrl(featured.featuredImage) || galleryBg}
                     alt={featured.title}
+                    loading="eager"
+                    fetchPriority="high"
                     className="w-full h-[350px] md:h-[450px] object-cover transform group-hover:scale-110 transition duration-700"
                   />
                 </div>
@@ -145,10 +177,20 @@ export const EventsPage = () => {
                   <p className="text-[#C6A75E] uppercase tracking-widest text-sm mb-3">
                     Featured Event
                   </p>
+
                   <h2 className="text-3xl md:text-4xl font-semibold mb-4 text-slate-900">
                     {featured.title}
                   </h2>
-                  <p className="text-slate-500 mb-4">{formatDate(featured.eventDate)}</p>
+
+                  <p className="text-slate-500 mb-4">
+                    {formatDate(featured.eventDate)}
+                  </p>
+
+                  {featured.description && (
+                    <p className="text-slate-600 leading-relaxed mb-6">
+                      {featured.description}
+                    </p>
+                  )}
 
                   <Link
                     to={`/media/${featured.id}`}
@@ -171,22 +213,35 @@ export const EventsPage = () => {
                     initial={{ opacity: 0, y: 80 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
+                    transition={{
+                      duration: 0.6,
+                      delay: index * 0.1,
+                    }}
                     className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-500"
                   >
                     <div className="relative overflow-hidden h-64">
                       <img
                         src={getFileUrl(event.featuredImage) || galleryBg}
                         alt={event.title}
+                        loading="lazy"
                         className="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
                       />
                     </div>
 
                     <div className="p-6">
-                      <p className="text-sm text-[#C6A75E] mb-2">{formatDate(event.eventDate)}</p>
-                      <h3 className="text-lg font-semibold mb-4 group-hover:text-[#DB2D0B] transition text-slate-900">
+                      <p className="text-sm text-[#C6A75E] mb-2">
+                        {formatDate(event.eventDate)}
+                      </p>
+
+                      <h3 className="text-lg font-semibold mb-3 group-hover:text-[#DB2D0B] transition text-slate-900">
                         {event.title}
                       </h3>
+
+                      {event.description && (
+                        <p className="text-slate-600 text-sm line-clamp-3 mb-4">
+                          {event.description}
+                        </p>
+                      )}
 
                       <Link
                         to={`/media/${event.id}`}
@@ -202,9 +257,27 @@ export const EventsPage = () => {
           )}
         </>
       )}
-
-    </div>
+    </main>
   );
 };
 
 export default EventsPage;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
