@@ -50,7 +50,7 @@ const Contact = () => {
           transition={{ duration: 0.8 }}
           className="text-4xl sm:text-5xl md:text-7xl font-light leading-tight bg-gradient-to-r from-white via-[#f8ddb0] to-[#fff4dc] bg-clip-text text-transparent"
         >
-          
+
           Get In <span className="font-semibold">Touch</span>
         </motion.h1>
 

@@ -51,7 +51,7 @@ export const Vision = () => {
     <div className="bg-slate-50 text-slate-900">
       <SEO
         title="Vision & Mission | MGOCSM Diocese of Thumpamon"
-        description="Explore the vision, mission, and core objectives of the MGOCSM Diocese of Thumpamon student movement."
+        description="Vision and Mission of MGOCSM Diocese of Thumpamon."
         url="https://mgocsmthumpamondiocese.in/vision"
       />
 

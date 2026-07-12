@@ -130,9 +130,8 @@ export const Media = () => {
             {/* Image Tab */}
             <button
               onClick={() => setActiveTab("images")}
-              className={`relative z-10 px-10 py-3 rounded-full font-semibold text-xs tracking-wider uppercase transition duration-300 cursor-pointer ${
-                activeTab === "images" ? "text-white" : "text-slate-600 hover:text-slate-900"
-              }`}
+              className={`relative z-10 px-10 py-3 rounded-full font-semibold text-xs tracking-wider uppercase transition duration-300 cursor-pointer ${activeTab === "images" ? "text-white" : "text-slate-600 hover:text-slate-900"
+                }`}
             >
               Event Images
             </button>
@@ -140,9 +139,8 @@ export const Media = () => {
             {/* Video Tab */}
             <button
               onClick={() => setActiveTab("videos")}
-              className={`relative z-10 px-10 py-3 rounded-full font-semibold text-xs tracking-wider uppercase transition duration-300 cursor-pointer ${
-                activeTab === "videos" ? "text-white" : "text-slate-600 hover:text-slate-900"
-              }`}
+              className={`relative z-10 px-10 py-3 rounded-full font-semibold text-xs tracking-wider uppercase transition duration-300 cursor-pointer ${activeTab === "videos" ? "text-white" : "text-slate-600 hover:text-slate-900"
+                }`}
             >
               Event Videos
             </button>
