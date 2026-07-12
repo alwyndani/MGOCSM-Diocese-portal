@@ -18,7 +18,8 @@ import {
   Heading2,
   List,
   ListOrdered,
-  Eye
+  Eye,
+  Link as LinkIcon
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getFileUrl } from "../../utils/media";
@@ -42,6 +43,59 @@ const CustomRichTextEditor = ({ value, onChange }) => {
   const execCommand = (command, arg = null) => {
     document.execCommand(command, false, arg);
     handleInput();
+  };
+
+  const handleLinkClick = () => {
+    const selection = window.getSelection();
+    if (!selection.rangeCount) return;
+
+    const range = selection.getRangeAt(0);
+
+    // Verify selection is within our editor element
+    if (editorRef.current && !editorRef.current.contains(range.commonAncestorContainer)) {
+      alert("Please place your cursor inside the editor area first.");
+      return;
+    }
+
+    const url = prompt("Enter URL:", "https://");
+    if (!url) return;
+
+    if (range.collapsed) {
+      // No text highlighted, prompt for display text
+      const linkText = prompt("Enter text to display for this link:", "Link");
+      if (!linkText) return;
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.textContent = linkText;
+      a.target = "_blank";
+      a.style.color = "#DB2D0B";
+      a.style.textDecoration = "underline";
+
+      range.insertNode(a);
+      
+      // Move selection cursor after the new link
+      range.setStartAfter(a);
+      range.setEndAfter(a);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      
+      handleInput();
+    } else {
+      // Text highlighted
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.style.color = "#DB2D0B";
+      a.style.textDecoration = "underline";
+      
+      try {
+        range.surroundContents(a);
+        handleInput();
+      } catch (e) {
+        execCommand("createLink", url);
+      }
+    }
   };
 
   return (
@@ -105,6 +159,15 @@ const CustomRichTextEditor = ({ value, onChange }) => {
           title="Numbered List"
         >
           <ListOrdered size={15} />
+        </button>
+        <div className="w-px h-6 bg-white/10 mx-1 align-middle self-center"></div>
+        <button
+          type="button"
+          onClick={handleLinkClick}
+          className="p-2 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg transition"
+          title="Insert Link"
+        >
+          <LinkIcon size={15} />
         </button>
       </div>
 
@@ -177,7 +240,7 @@ const ArticlesManage = () => {
       setFormData({
         title: article.title,
         content: article.content,
-        authorName: article.authorName,
+        authorName: article.authorName || "",
         category: article.category || "Spiritual",
         status: article.status,
         publishDate: new Date(article.publishDate).toISOString().split("T")[0],
@@ -220,8 +283,8 @@ const ArticlesManage = () => {
     setError("");
     setSuccess("");
 
-    if (!formData.title || !formData.content || !formData.authorName) {
-      setError("Title, author name, and article content are required.");
+    if (!formData.title || !formData.content) {
+      setError("Title and article content are required.");
       return;
     }
 
@@ -350,11 +413,11 @@ const ArticlesManage = () => {
                   <tr key={article.id} className="hover:bg-white/5 transition duration-150">
                     <td className="px-6 py-4 font-medium text-white max-w-xs">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl overflow-hidden bg-white/10 flex-shrink-0 border border-white/10">
+                        <div className="w-12 h-12 rounded-xl overflow-hidden bg-white/10 flex-shrink-0 border border-white/10 flex items-center justify-center">
                           {article.featuredImage ? (
-                            <img src={getFileUrl(article.featuredImage)} alt="" className="w-full h-full object-cover" />
+                            <img src={getFileUrl(article.featuredImage)} alt="" className="w-full h-full object-contain" />
                           ) : (
-                            <ImageIcon size={18} className="text-slate-500 m-auto mt-3" />
+                            <ImageIcon size={18} className="text-slate-500 m-auto" />
                           )}
                         </div>
                         <div className="min-w-0">
@@ -367,7 +430,7 @@ const ArticlesManage = () => {
                       <div className="space-y-1">
                         <span className="flex items-center gap-1 text-xs">
                           <User size={11} className="text-[#C6A75E]" />
-                          {article.authorName}
+                          {article.authorName || "N/A"}
                         </span>
                         <span className="inline-block px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-slate-400 font-medium">
                           {article.category || "General"}
@@ -523,7 +586,7 @@ const ArticlesManage = () => {
                     </label>
                     <div className="w-full aspect-video md:aspect-square bg-white/5 border border-white/10 rounded-xl overflow-hidden flex items-center justify-center relative group">
                       {imagePreview ? (
-                        <img src={getFileUrl(imagePreview)} alt="Preview" className="w-full h-full object-cover" />
+                        <img src={getFileUrl(imagePreview)} alt="Preview" className="w-full h-full object-contain" />
                       ) : (
                         <ImageIcon size={32} className="text-slate-500" />
                       )}
@@ -567,10 +630,9 @@ const ArticlesManage = () => {
                         </label>
                         <input
                           type="text"
-                          required
                           value={formData.authorName}
                           onChange={(e) => setFormData({ ...formData, authorName: e.target.value })}
-                          placeholder="e.g. Dr. Jomy Linu"
+                          placeholder="e.g. Dr. Jomy Linu (Optional)"
                           className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl outline-none focus:border-[#C6A75E] text-slate-200 text-sm transition"
                         />
                       </div>

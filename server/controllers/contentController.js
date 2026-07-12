@@ -847,8 +847,8 @@ export const createArticle = async (req, res) => {
   const { title, content, authorName, category, status, publishDate } = req.body;
 
   try {
-    if (!title || !content || !authorName) {
-      return res.status(400).json({ error: "Title, content, and author name are required fields." });
+    if (!title || !content) {
+      return res.status(400).json({ error: "Title and content are required fields." });
     }
 
     const slug = generateSlug(title);
@@ -873,13 +873,15 @@ export const createArticle = async (req, res) => {
       removeLocalFile(req.file.path);
     }
 
+    const cleanAuthor = (authorName && authorName !== "null" && authorName !== "undefined" && authorName.trim() !== "") ? authorName.trim() : null;
+
     const newArticle = await prisma.article.create({
       data: {
         title,
         slug,
         content: cleanContent,
         featuredImage,
-        authorName,
+        authorName: cleanAuthor,
         category: category || null,
         status: status || "DRAFT",
         publishDate: publishDate ? new Date(publishDate) : new Date(),
@@ -940,6 +942,7 @@ export const updateArticle = async (req, res) => {
     }
 
     const cleanContent = content !== undefined ? sanitizeHTML(content) : article.content;
+    const cleanAuthor = authorName !== undefined ? ((authorName && authorName !== "null" && authorName !== "undefined" && authorName.trim() !== "") ? authorName.trim() : null) : article.authorName;
 
     const updated = await prisma.article.update({
       where: { id },
@@ -948,7 +951,7 @@ export const updateArticle = async (req, res) => {
         slug,
         content: cleanContent,
         featuredImage,
-        authorName: authorName || article.authorName,
+        authorName: cleanAuthor,
         category: category !== undefined ? category : article.category,
         status: status || article.status,
         publishDate: publishDate ? new Date(publishDate) : article.publishDate,

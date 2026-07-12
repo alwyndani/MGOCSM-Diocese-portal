@@ -71,7 +71,7 @@ model Article {
   slug          String   @unique
   content       String
   featuredImage Json?
-  authorName    String
+  authorName    String?
   category      String?
   status        String   @default("DRAFT") // DRAFT, PUBLISHED, ARCHIVED
   publishDate   DateTime @default(now())

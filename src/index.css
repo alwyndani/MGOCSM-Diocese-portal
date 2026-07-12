@@ -43,3 +43,16 @@
 .animate-slowZoom {
   animation: slowZoom 20s ease-in-out infinite alternate;
 }
+
+/* Premium Styling for links in Article bodies */
+.prose a {
+  color: #DB2D0B !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 600;
+  transition: color 0.2s ease-in-out;
+}
+
+.prose a:hover {
+  color: #ffb6a0 !important;
+}

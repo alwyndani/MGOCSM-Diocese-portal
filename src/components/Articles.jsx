@@ -104,7 +104,7 @@ const Articles = () => {
                   {/* Article Featured image preview */}
                   <div className="aspect-video w-full rounded-2xl overflow-hidden bg-slate-100 mb-6 border border-slate-100 flex items-center justify-center">
                     {article.featuredImage ? (
-                      <img src={getFileUrl(article.featuredImage)} alt="" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                      <img src={getFileUrl(article.featuredImage)} alt="" className="w-full h-full object-contain group-hover:scale-105 transition duration-500" />
                     ) : (
                       <BookOpen size={28} className="text-slate-300" />
                     )}
@@ -129,7 +129,7 @@ const Articles = () => {
                 <div className="mt-8 pt-4 border-t border-slate-200/50 flex items-center justify-between text-xs text-slate-500">
                   <span className="flex items-center gap-1.5 font-medium text-slate-700">
                     <User size={13} className="text-[#C6A75E]" />
-                    {article.authorName}
+                    {article.authorName || "MGOCSM"}
                   </span>
                   <span className="flex items-center gap-1">
                     <Calendar size={13} />
@@ -168,8 +168,8 @@ const Articles = () => {
 
               {/* Reader Cover Photo */}
               {selectedArticle.featuredImage && (
-                <div className="w-full aspect-[21/9] rounded-2xl overflow-hidden bg-slate-100 mb-8 border border-slate-200">
-                  <img src={getFileUrl(selectedArticle.featuredImage)} alt="" className="w-full h-full object-cover" />
+                <div className="w-full aspect-[21/9] rounded-2xl overflow-hidden bg-slate-100 mb-8 border border-slate-200 flex items-center justify-center">
+                  <img src={getFileUrl(selectedArticle.featuredImage)} alt="" className="w-full h-full object-contain" />
                 </div>
               )}
 
@@ -185,7 +185,7 @@ const Articles = () => {
                 <div className="flex flex-wrap items-center gap-4 text-sm text-slate-500 border-b border-slate-100 pb-6">
                   <span className="flex items-center gap-1.5 font-semibold text-slate-800">
                     <User size={15} className="text-[#C6A75E]" />
-                    {selectedArticle.authorName}
+                    {selectedArticle.authorName || "MGOCSM"}
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1.5">
