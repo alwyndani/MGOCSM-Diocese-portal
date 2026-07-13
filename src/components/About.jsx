@@ -24,7 +24,7 @@ const AboutHero = () => {
 
       <div className="max-w-3xl space-y-6">
         <h1 className="text-3xl md:text-6xl font-serif font-semibold tracking-wide">
-          About MGOCSM Hiiiii
+          About MGOCSM
         </h1>
 
         <div className="w-20 h-1 bg-gradient-to-r from-[#DB2D0B] to-[#ffb6a0] mx-auto rounded-full"></div>
