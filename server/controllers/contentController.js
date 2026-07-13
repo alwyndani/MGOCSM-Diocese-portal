@@ -54,16 +54,19 @@ const removeFile = async (fileUrlOrObj, resourceType = "image") => {
 
 // Helper to generate URL-safe slugs
 const generateSlug = (text) => {
-  return text
+  let slug = text
     .toString()
     .toLowerCase()
     .trim()
-    .replace(/\s+/g, "-")          // Replace spaces with -
-    .replace(/[^\w\-]+/g, "")       // Remove all non-word chars
-    .replace(/\-\-+/g, "-")         // Replace multiple - with single -
-    .replace(/^-+/, "")             // Trim - from start
-    .replace(/-+$/, "");            // Trim - from end
+    .replace(/\s+/g, "-")                     // Replace spaces with -
+    .replace(/[^\p{L}\p{N}\p{M}\-]+/gu, "")  // Preserves letters, numbers, and combining marks from any language
+    .replace(/\-\-+/g, "-")                   // Replace multiple - with single -
+    .replace(/^-+/, "")                       // Trim - from start
+    .replace(/-+$/, "");                      // Trim - from end
+
+  return slug || "article-" + Math.random().toString(36).substring(2, 8);
 };
+
 
 
 /* =========================================================================
