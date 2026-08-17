@@ -13,7 +13,6 @@ import ScrollToTop from "./components/ScrollToTop";
 import { Navigate } from "react-router-dom";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import PrayerRequest from "./Home/PrayerRequest";
 import Articles from "./components/Articles";
 
 // Admin Imports
@@ -63,7 +62,6 @@ function App() {
             <Route path="/media" element={<Media />} />
             <Route path="/media/:eventId" element={<Media />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/request" element={<PrayerRequest />} />
             <Route path="/articles" element={<Articles />} />
 
             {/* Admin CMS routes */}

@@ -1,7 +1,25 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Footer = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handlePrayerClick = (e) => {
+    e.preventDefault();
+
+    const targetId = "prayer-request";
+    const target = document.getElementById(targetId);
+
+    if (location.pathname === "/") {
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", `/#${targetId}`);
+      return;
+    }
+
+    navigate(`/?scrollTo=${targetId}`);
+  };
+
   return (
     <footer className="relative text-[#F5F1E6] pt-24 pb-12 px-6 bg-gradient-to-b from-[#000000] via-[#050505] to-[#1c0400]">
 
@@ -77,12 +95,13 @@ const Footer = () => {
             Submit your prayer requests or participate in upcoming gatherings.
           </p>
 
-          <Link
-            to="/request"
-            className="inline-block px-6 py-3 rounded-full bg-gradient-to-r from-[#DB2D0B] to-[#ffb6a0] text-white font-medium text-sm shadow-lg hover:scale-105 transition duration-300"
+          <button
+            type="button"
+            onClick={handlePrayerClick}
+            className="inline-block px-6 py-3 rounded-full bg-gradient-to-r from-[#DB2D0B] to-[#ffb6a0] text-white font-medium text-sm shadow-lg hover:scale-105 transition duration-300 cursor-pointer"
           >
             Submit Prayer Request
-          </Link>
+          </button>
         </div>
 
       </div>

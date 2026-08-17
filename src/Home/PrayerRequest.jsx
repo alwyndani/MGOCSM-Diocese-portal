@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getApiUrl } from "../utils/media";
-import SEO from "../components/SEO";
 
-const PrayerRequest = () => {
+const PrayerRequest = ({ id = "prayer-request" }) => {
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -74,12 +73,8 @@ const PrayerRequest = () => {
   };
 
   return (
-    <section className="relative py-28 px-6 bg-[radial-gradient(circle_at_top,#E8DDC6_10%,#EFE6D3_50%,#F8F4EC_0%)] overflow-hidden font-sans">
-      <SEO
-        title="Submit Prayer Request | MGOCSM Diocese of Thumpamon"
-        description="Share your prayer intentions with the MGOCSM Diocese of Thumpamon community. We unite with you in faith, hope, and prayer."
-        url="https://mgocsmthumpamondiocese.in/request"
-      />
+    <section id={id} className="relative py-28 px-6 bg-[radial-gradient(circle_at_top,#E8DDC6_10%,#EFE6D3_50%,#F8F4EC_0%)] overflow-hidden font-sans">
+   
 
       {/* Divine Radiant Halo */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#E6C77D]/20 blur-[160px] rounded-full"></div>

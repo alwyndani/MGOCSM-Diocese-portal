@@ -5,7 +5,17 @@ export default function SEO({
     description,
     image = "https://mgocsmthumpamondiocese.in/logo.png",
     url = "https://mgocsmthumpamondiocese.in",
+    schema,
 }) {
+    const defaultSchemas = [{
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: "MGOCSM Diocese of Thumpamon",
+        url: "https://mgocsmthumpamondiocese.in",
+        logo: "https://mgocsmthumpamondiocese.in/logo.png",
+    }];
+
+    const structuredData = schema ? [...defaultSchemas, ...schema] : defaultSchemas;
 
     return (
         <Helmet>
@@ -37,15 +47,11 @@ export default function SEO({
             <meta name="twitter:description" content={description} />
             <meta name="twitter:image" content={image} />
 
-            <script type="application/ld+json">
-                {JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "Organization",
-                    name: "MGOCSM Diocese of Thumpamon",
-                    url: "https://mgocsmthumpamondiocese.in",
-                    logo: "https://mgocsmthumpamondiocese.in/logo.png",
-                })}
-            </script>
+            {structuredData.map((item, index) => (
+                <script key={`${item['@type']}-${index}`} type="application/ld+json">
+                    {JSON.stringify(item)}
+                </script>
+            ))}
 
         </Helmet>
     );
