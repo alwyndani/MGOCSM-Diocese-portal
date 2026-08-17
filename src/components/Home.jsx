@@ -10,7 +10,7 @@ export const Home = () => {
   return (
     <div>
       <SEO
-        title="MGOCSM Diocese of Thumpamon"
+        title="MGOCSM Diocese of Thumpamon | Official Website"
         description="Official website of MGOCSM Diocese of Thumpamon. Explore events, gallery, articles, prayer requests, and diocesan activities."
         url="https://mgocsmthumpamondiocese.in/"
       />
